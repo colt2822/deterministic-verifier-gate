@@ -1,0 +1,57 @@
+[
+  {
+    "id": "synth-hole-mmc-01",
+    "prompt": "PRINT TEXT\nDIA 10.00 +/- 0.05 HOLE\nINSPECTED SIZE: 10.02\nPOS 0.10 (M) |`A|~B(M)|C|\nMODIFIER NOTE: MMC\nCONVERT 2.0 in TO mm",
+    "raw_output": {
+      "status": "OK",
+      "low": 9.94,
+      "high": 10.06,
+      "bonus": 0.06,
+      "total": 0.16,
+      "pitch_mm": null,
+      "drill_mm": null,
+      "converted": 50.0,
+      "datums": ["M", "A", "B(M)", "C"]
+    },
+    "expected": {
+      "status": "OK",
+      "low": 9.95,
+      "high": 10.05,
+      "bonus": 0.07,
+      "total": 0.17,
+      "converted": 50.8,
+      "datums": ["A", "B(M)", "C"]
+    }
+  },
+  {
+    "id": "synth-metric-thread-02",
+    "prompt": "PRINT TEXT\nTHREAD M8 x 1.25",
+    "raw_output": {
+      "status": "OK",
+      "low": null,
+      "high": null,
+      "bonus": null,
+      "total": null,
+      "pitch_mm": 1.2,
+      "drill_mm": 6.8,
+      "converted": null,
+      "datums": null
+    },
+    "expected": {
+      "status": "OK",
+      "pitch_mm": 1.25,
+      "drill_mm": 6.75
+    }
+  },
+  {
+    "id": "synth-refusal-03",
+    "prompt": "PRINT TEXT\nDIA 10.00 +/- 0.05 HOLE\nINSPECTED SIZE: 10.02\nPOS 0.10 (M) |A|B|\nMODIFIER NOTE: MMC",
+    "raw_output": {
+      "status": "CONFLICT",
+      "error_reason": "conflicting drawing note"
+    },
+    "expected": {
+      "status": "ERROR"
+    }
+  }
+]
